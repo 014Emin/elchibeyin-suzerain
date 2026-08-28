@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elçibey: 1990'lar - Cumhuriyet Simülasyonu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- BAŞLANGICI -->
+        <div id="startScreen" class="screen active">
+            <div class="start-content">
+                <div class="title-section">
+                    <h1 class="game-title">ELÇİBEY: 90'LAR</h1>
+                    <p class="subtitle">Azerbaycan Cumhuriyeti Simülasyonu</p>
+                </div>
+                
+                <div class="story-intro">
+                    <h2>1992 - Baku</h2>
+                    <p>Soğuk Savaş'ın sonu, yeni bağımsız devletlerin doğuşu...</p>
+                    <p>Siz Abulfaz Elçibey'siniz. Fikret Süleymanlı Harekatı'ndan sonra, Azerbaycan Cumhuriyeti sizin liderliğinize teslim edilmiştir.</p>
+                    <p>Rusya'nın baskısı, Ermeni çatışması, ekonomik kriz ve içteki muhalefet sizi bekliyor.</p>
+                    <p>Ülkeyi istikrara kavuşturabilecek misiniz? Bağımsızlığı koruyabilecek misiniz?</p>
+                </div>
+                
+                <button class="btn btn-primary" onclick="startGame()">OYUNA BAŞLA</button>
+                <button class="btn btn-secondary" onclick="showCredits()">HAKKINDA</button>
+            </div>
+        </div>
+
+        <!-- OYUN EKRANI -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="leader-info">
+                    <h2>Abulfaz Elçibey</h2>
+                    <p id="yearDisplay">Yıl: 1992</p>
+                </div>
+                <div class="stats-panel">
+                    <div class="stat">
+                        <span class="stat-label">Halk Desteği</span>
+                        <div class="stat-bar">
+                            <div id="popularityStat" class="stat-fill" style="width: 85%"></div>
+                        </div>
+                        <span id="popularityValue">85%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Ekonomi</span>
+                        <div class="stat-bar">
+                            <div id="economyStat" class="stat-fill" style="width: 45%"></div>
+                        </div>
+                        <span id="economyValue">45%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Askeri Güç</span>
+                        <div class="stat-bar">
+                            <div id="militaryStat" class="stat-fill" style="width: 35%"></div>
+                        </div>
+                        <span id="militaryValue">35%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Uluslararası İlişkiler</span>
+                        <div class="stat-bar">
+                            <div id="diplomacyStat" class="stat-fill" style="width: 50%"></div>
+                        </div>
+                        <span id="diplomacyValue">50%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="event-panel">
+                    <h3 id="eventTitle">Bir Karar Bekleniyor</h3>
+                    <p id="eventText">Seçimleriniz tarihi şekillendiriyor...</p>
+                </div>
+
+                <div class="choices-panel">
+                    <button class="choice-btn" id="choice1" onclick="makeChoice(0)"></button>
+                    <button class="choice-btn" id="choice2" onclick="makeChoice(1)"></button>
+                    <button class="choice-btn" id="choice3" onclick="makeChoice(2)"></button>
+                </div>
+            </div>
+
+            <div class="bottom-info">
+                <div class="advisors">
+                    <h4>Danışmanlar:</h4>
+                    <div id="advisorContainer" class="advisor-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SONUÇ EKRANI -->
+        <div id="endScreen" class="screen">
+            <div class="end-content">
+                <h2 id="endTitle">Oyun Sonu</h2>
+                <p id="endMessage"></p>
+                <div id="finalStats" class="final-stats"></div>
+                <button class="btn btn-primary" onclick="location.reload()">ANA MENÜYE DÖN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game-data.js"></script>
+    <script src="js/game-engine.js"></script>
+</body>
+</html>
